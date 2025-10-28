@@ -1,0 +1,36 @@
+﻿create Project: ASP.NET Core Web API
+
+appsettings.json : write connection strings of database
+  "ConnectionStrings": {
+	"DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=YourDatabaseName;Trusted_Connection=True;MultipleActiveResultSets=true"
+  }
+
+Program.cs: Add DbContext service pool for connection string
+
+Now create a tables in SQL Server
+Defined all the relations 
+like foreign key etc
+
+Go to EF Core Power Tools
+Reverse Engineer
+add
+Add Database Connection
+write server name
+Select Authentication
+encryt: Mandatory(true)
+trust server certification
+select or enter database name
+Test Connection
+
+After OK
+Tab open
+For Define DbContext Name
+Define Models Name
+ok
+
+Automatically created
+Models
+AppDbContext.cs
+
+Now you can create
+3 tier architecture
