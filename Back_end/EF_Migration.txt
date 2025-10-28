@@ -1,0 +1,48 @@
+﻿select Project: ASP.NET Core Web API
+
+appsettings.json : write connection strings of database
+  "ConnectionStrings": {
+	"DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=YourDatabaseName;Trusted_Connection=True;MultipleActiveResultSets=true"
+  }
+
+Program.cs: Add DbContext service pool for connection string
+
+Make Model Folders
+  ->Employee.cs (FK DepartmentId, public DepartmentId {get; set;})
+  ->Department.cs (public ICollection <Employee> Employee)
+
+Install NuGet Packages:
+  Microsoft.EntityFrameworkCore.SqlServer
+  Microsoft.EntityFrameworkCore.Tools
+  Microsoft.EntityFrameworkCore.Design
+
+Make Data Folders
+Contract
+Implementation
+->AppDbContext.cs (Give DbSet & LINQ)
+
+Migration : Package Manager Console
+->	add-migration EmployeeTable
+	update-database
+	(check SQL, tables created)
+->	add-migration seed Department
+	(write in up-down)
+	update-database
+	(data will visible in SQL table)
+
+Data Folders
+Contract : IEmployeeRepository.cs
+Implemntaion : EmployeeRepository.cs
+
+Make Dtos Folder
+->Define EmployeeDto.cs
+
+Make Services Folder
+Contract : IEmployeeService.cs
+Implementation : EmployeeService.cs
+
+Define AddScopped in Program.cs for Repositories & Services
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+
+Make Controllers Folder
+EmployeeController.cs
